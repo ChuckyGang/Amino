@@ -150,11 +150,17 @@ class Session:
         self.pump(quiet)
 
     def wait_exit(self):
-        for _ in range(50):
-            self.pump(0.05)
+        # The pty can report end-of-file a moment before the process has
+        # actually exited, so keep polling for real time, not iterations.
+        end = time.time() + 5.0
+        while time.time() < end:
+            if self.alive:
+                self.pump(0.05)
+            else:
+                time.sleep(0.02)
             p, st = os.waitpid(self.pid, os.WNOHANG)
             if p:
-                return os.WEXITSTATUS(st)
+                return os.WEXITSTATUS(st) if os.WIFEXITED(st) else -2
         os.kill(self.pid, 9)
         os.waitpid(self.pid, 0)
         return -1
