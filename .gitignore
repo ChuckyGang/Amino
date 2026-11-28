@@ -1,0 +1,7 @@
+obj/
+out/
+*.uaem
+# Real AmigaOS system files (frozen WB3.1 baseline snapshot used by
+# `make test-boot`) -- proprietary, needed locally only, never committed.
+baseline/
+__pycache__/

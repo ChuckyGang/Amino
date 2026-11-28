@@ -1,0 +1,28 @@
+[config]
+amiga_model = A1200
+kickstart_file = /home/john/amiga/roms/kick31.rom
+
+# Silence the on-screen toast overlays (CPU governor warning, general
+# notifications) that cover the emulated screen and can obscure CLI output.
+governor_warning = 0
+notification_duration = 0
+
+# Frozen WB3.1 + latest SetPatch baseline (one-time snapshot of
+# /home/john/UAE/WB31-Clean, see ../baseline/ and ../README.md). Boots as
+# DH0 so the tool under test runs against a real, patched OS instead of
+# the bare Kickstart ROM the F5 debug launch (.vscode/launch.json) uses.
+#
+# Absolute paths deliberately, not relative: fs-uae does not resolve a bare
+# ".." consistently relative to this config file's directory (unlike
+# "../baseline", which does resolve correctly) -- it silently fell back to
+# resolving relative to the CWD `fs-uae` was launched from, mounting the
+# wrong directory (Amino's parent, exposing sibling projects) with no
+# error. Absolute paths sidestep that quirk entirely.
+hard_drive_0 = /home/john/Documents/Code/Amino/baseline
+hard_drive_0_label = WB31
+
+# The project directory itself, mounted read/write so a freshly built
+# out/Amino is visible inside the booted OS immediately after `make`
+# with no copy/deploy step.
+hard_drive_1 = /home/john/Documents/Code/Amino
+hard_drive_1_label = Amino
