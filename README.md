@@ -11,6 +11,15 @@ libraries or assigns to install. Text is ISO Latin-1.
 
 Requires AmigaOS 2.04 or later (dos.library V37). Shell only.
 
+## Download
+
+Ready-built executable, rebuilt automatically from every change:
+
+**https://github.com/ChuckyGang/Amino/releases/latest/download/Amino**
+
+Copy it to `C:` (or anywhere in your path). If it will not start after
+transferring it, set the protection bits: `Protect C:Amino +rwed`.
+
 ## Keys
 
 `^X` = hold Ctrl and press X. `Esc X` = press Esc, release, press X.
