@@ -148,6 +148,7 @@ static int parse_csi(int amiga_intro)
 	case 'S': return K_PGDN;                    /* shift-down */
 	case 'H': return K_HOME;
 	case 'F': return K_END;
+	case 'Z': return K_BTAB;                   /* shift-tab */
 	case '~':
 		if (priv == '?')
 			return K_HELP;

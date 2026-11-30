@@ -42,6 +42,14 @@ transferring it, set the protection bits: `Protect C:Amino +rwed`.
 | `^A` / `^E` | Shift-Left / Shift-Right | Start / end of line |
 | `Esc \` / `Esc /` | | First / last line |
 | `^L` | | Redraw and re-read the window size |
+| `Esc }` | | Indent the current line by one tab |
+| `Esc {` | Shift-Tab | Unindent the current line by one tab stop |
+| `Esc I` | | Auto indent on/off |
+
+Auto indent is on by default: Enter starts the new line with the same
+leading spaces/tabs as the current one. Turn it off with `Esc I` before
+pasting already-indented text into the terminal, or every line gets its
+indentation twice.
 
 Not in this version: undo, marking a region, syntax colouring, a config
 file, multiple buffers.

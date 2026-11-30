@@ -361,6 +361,40 @@ def test_amiga_console():
     os.unlink(name)
 
 
+def test_indent():
+    print("auto indent, indent/unindent")
+    name = tmpfile()
+    s = Session([name])
+    t = s.t
+    s.send("\tif (x) {\r\tfoo();\r\r}")
+    check(t.text()[1:5] == ["        if (x) {", "                foo();", "", "                }"],
+          "enter keeps indentation", t.text()[1:5])
+    check((t.r, t.c) == (4, 17), "cursor after indentation", (t.r, t.c))
+    s.send(b"\x1b[Z")                   # shift-tab
+    check(t.line(4) == "        }" and (t.r, t.c) == (4, 9), "shift-tab unindents", (t.line(4), t.r, t.c))
+    s.send(b"\x1b}" + b"\x1b{" + b"\x1b{" + b"\x1b{")
+    check(t.line(4) == "}" and (t.r, t.c) == (4, 1), "Esc } / Esc { , stops at column 0", (t.line(4), t.r, t.c))
+    s.send("\r   spaces\r" + "x")
+    check(t.line(6) == "   x", "space indentation copied", t.line(6))
+    s.send(b"\x1b{")
+    check(t.line(6) == "x", "unindent removes a partial stop", t.line(6))
+    s.send(ctrl("A") + b"  \t\x1b{")
+    check(t.line(6) == "x", "unindent removes spaces + tab of one stop", t.line(6))
+    s.send(ctrl("A") + b"    " + ctrl("B") * 2 + b"\r")
+    check(t.line(6) == "" and t.line(7) == "    x" and (t.r, t.c) == (7, 2),
+          "enter inside the indentation", (t.text()[6:8], t.r, t.c))
+    s.send(b"\x1bi")
+    check("Auto indent disabled" in t.line(21), "Esc I message", t.line(21))
+    s.send(ctrl("E") + b"\ry")
+    check(t.line(8) == "y", "no indentation when off", t.line(8))
+    s.send(ctrl("O") + b"\r" + ctrl("X"))
+    check(s.wait_exit() == 0, "clean exit")
+    check(read(name) == b"\tif (x) {\n\t\tfoo();\n\n}\n   spaces\n\n    x\ny",
+          "file content (no trailing white space on blank lines)", read(name))
+    check(not t.errors, "no terminal errors", t.errors[:3])
+    os.unlink(name)
+
+
 def test_forced_size():
     print("forced size (args / AMINOSIZE), silent terminal")
     s = Session(["ROWS=10", "COLS=40"], answer=False)
@@ -384,7 +418,8 @@ def test_fuzz(seed, amiga):
     t = s.t
     keys = [b"a", b"b", b" ", b"\t", b"\r", b"\x08", ctrl("D"), ctrl("K"), ctrl("U"),
             b"\x1b[A", b"\x1b[B", b"\x1b[C", b"\x1b[D", ctrl("A"), ctrl("E"),
-            ctrl("Y"), ctrl("V"), b"\x1b[A", b"\x1b[B", b"x", b"\r", b"\x1b6"]
+            ctrl("Y"), ctrl("V"), b"\x1b[A", b"\x1b[B", b"x", b"\r", b"\x1b6",
+            b"\x1b[Z", b"\x1b}", b"\x1b{"]
     bad = None
     for step in range(60):
         burst = b"".join(random.choice(keys) for _ in range(random.randint(1, 12)))
@@ -428,6 +463,7 @@ if __name__ == "__main__":
     test_navigation()
     test_long_line()
     test_amiga_console()
+    test_indent()
     test_forced_size()
     print("fuzz")
     for seed in range(1, 13):

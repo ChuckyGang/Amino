@@ -7,6 +7,7 @@ char filename[256];
 
 static long want_col;           /* column the cursor tries to stay in */
 static int  quit;
+static int  autoindent = 1;      /* Enter keeps the line's indentation */
 
 static char *cutbuf;
 static long  cutlen, cutcap;
@@ -83,21 +84,76 @@ static void do_insert_char(int c)
 	fix_want();
 }
 
+/* Length of the leading run of spaces and tabs. */
+static long indent_len(Line *l)
+{
+	long n = 0;
+
+	while (n < l->len && (l->text[n] == ' ' || l->text[n] == '\t'))
+		n++;
+	return n;
+}
+
 static void do_enter(void)
 {
 	int r = cur_row();
-	Line *nl = line_split(cur, cx);
+	Line *old = cur, *nl;
+	long ind = 0;
 
+	if (autoindent) {
+		/* the new line starts with the same indentation as this one */
+		ind = indent_len(cur);
+		if (ind > cx)
+			ind = cx;
+	}
+	nl = line_split(cur, cx);
 	if (!nl) {
 		oom();
 		return;
 	}
+	if (ind) {
+		if (!line_insert(nl, 0, old->text, ind)) {
+			oom();
+			ind = 0;
+		} else if (old->len == ind) {
+			/* nothing but indentation left behind: leave a clean
+			 * empty line, not trailing white space */
+			old->len = 0;
+		}
+	}
 	cur = nl;
 	cur_no++;
-	cx = 0;
+	cx = ind;
 	set_modified();
 	scr_row_dirty(r);
 	scr_insrow(r + 1);
+	fix_want();
+}
+
+/* Indent (dir > 0) or unindent the current line by one tab stop. */
+static void do_indent(int dir)
+{
+	long n = 0;
+
+	if (dir > 0) {
+		if (!line_insert(cur, 0, "\t", 1)) {
+			oom();
+			return;
+		}
+		cx++;
+	} else {
+		/* one tab, or the spaces (and tab) that fill the first stop */
+		while (n < 8 && n < cur->len && cur->text[n] == ' ')
+			n++;
+		if (n < 8 && n < cur->len && cur->text[n] == '\t')
+			n++;
+		if (!n)
+			return;
+		line_delete(cur, 0, n);
+		cx = cx > n ? cx - n : 0;
+	}
+	set_modified();
+	scr_row_dirty(cur_row());
 	fix_want();
 }
 
@@ -740,6 +796,16 @@ static void dispatch(int k)
 		break;
 	case '\t':
 		do_insert_char('\t');
+		break;
+	case K_BTAB: case K_META | '{':
+		do_indent(-1);
+		break;
+	case K_META | '}':
+		do_indent(1);
+		break;
+	case K_META | 'i':
+		autoindent = !autoindent;
+		scr_msg(autoindent ? "Auto indent enabled" : "Auto indent disabled");
 		break;
 	default:
 		if ((k >= 0x20 && k < 0x7f) || (k >= 0xa0 && k <= 0xff))
