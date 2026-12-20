@@ -5,7 +5,7 @@
 # Override paths from the command line if needed, e.g.:
 #   make BARTMAN=/path/to/bartman/bin/linux
 
-BARTMAN ?= /home/john/.vscode/extensions/bartmanabyss.amiga-debug-1.8.2/bin/linux
+BARTMAN ?= $(lastword $(sort $(wildcard $(HOME)/.vscode/extensions/bartmanabyss.amiga-debug-*/bin/linux)))
 
 program = out/Amino
 
@@ -32,6 +32,9 @@ src_obj := $(addprefix obj/,$(patsubst src/%.c,%.o,$(src_c)))
 support_obj := obj/gcc8_c_support.o obj/gcc8_a_support.o
 objects := $(src_obj) $(support_obj)
 
+# Kickstart ROM for the fs-uae test boots; override with make KICKSTART=...
+KICKSTART ?= $(HOME)/amiga/roms/kick31.rom
+
 .PHONY: all clean test-boot host test
 
 all: $(program)
@@ -43,7 +46,8 @@ all: $(program)
 # the F5 debug launch (.vscode/launch.json), which boots the bare
 # Kickstart ROM and skips Workbench/SetPatch entirely.
 test-boot: $(program)
-	fs-uae test/wb31-boot.fs-uae
+	fs-uae test/wb31-boot.fs-uae --kickstart_file="$(KICKSTART)" \
+		--hard_drive_0="$(CURDIR)/baseline" --hard_drive_1="$(CURDIR)"
 
 $(program): $(program).elf
 	$(info Elf2Hunk $@)
