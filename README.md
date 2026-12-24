@@ -15,10 +15,10 @@ Requires AmigaOS 2.04 or later (dos.library V37). Shell only.
 
 Ready-built executable, rebuilt automatically from every change:
 
-**https://github.com/ChuckyGang/Amino/releases/latest/download/Amino**
+**https://github.com/ChuckyGang/Amino**
 
-or as a compressed archive:
-https://github.com/ChuckyGang/Amino/releases/latest/download/Amino.lha
+On that page, click **Releases** and take `Amino`, or `Amino.lha` for a
+compressed archive.
 
 Copy `Amino` to `C:` (or anywhere in your path). If it will not start after
 transferring it, set the protection bits: `Protect C:Amino +rwed`.
