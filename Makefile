@@ -73,6 +73,20 @@ out/amino-host: $(host_src) src/amino.h
 test: out/amino-host
 	python3 test/run_tests.py
 
+# The archive, from what is already built (does not compile anything).
+LHA ?= out/Amino.lha
+lha:
+	@python3 support/make_lha.py $(LHA) Amino/Amino:$(program) Amino/README.md:README.md
+
+# Both files for Aminet. The version comes from the source.
+aminet: all
+	@mkdir -p out/aminet
+	@$(MAKE) --no-print-directory lha LHA=out/aminet/Amino.lha
+	@v=$$(sed -n 's/^#define AMINO_VERSION *"\(.*\)".*/\1/p' src/amino.h); \
+	  test -n "$$v" && sed "s/@VERSION@/$$v/" support/aminet/Amino.readme >out/aminet/Amino.readme
+
+.PHONY: lha aminet
+
 clean:
 	$(info Cleaning...)
 	@find obj out -mindepth 1 -maxdepth 1 -type f -delete 2>/dev/null || true

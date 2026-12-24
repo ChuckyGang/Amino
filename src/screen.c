@@ -652,6 +652,7 @@ int prompt_yesno(const char *label, int allow_all)
 
 static const char *const help_text[] = {
 	AMINO_NAME " " AMINO_VERSION " - a small nano-style editor for the Amiga Shell",
+	AMINO_URL,
 	"",
 	"^X means: hold Ctrl and press X.  \"Esc X\" means: press Esc, let",
 	"go, then press X.",

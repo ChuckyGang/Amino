@@ -8,8 +8,9 @@
 #define AMINO_H
 
 #define AMINO_NAME    "Amino"
-#define AMINO_VERSION "0.2"
-#define AMINO_DATE    "30.11.2026"
+#define AMINO_VERSION "0.3"
+#define AMINO_DATE    "24.12.2026"
+#define AMINO_URL     "https://github.com/ChuckyGang/Amino"
 
 #ifdef AMINO_HOST
 #include <string.h>

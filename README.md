@@ -17,7 +17,10 @@ Ready-built executable, rebuilt automatically from every change:
 
 **https://github.com/ChuckyGang/Amino/releases/latest/download/Amino**
 
-Copy it to `C:` (or anywhere in your path). If it will not start after
+or as a compressed archive:
+https://github.com/ChuckyGang/Amino/releases/latest/download/Amino.lha
+
+Copy `Amino` to `C:` (or anywhere in your path). If it will not start after
 transferring it, set the protection bits: `Protect C:Amino +rwed`.
 
 ## Keys
@@ -74,10 +77,13 @@ written to `<file>.save` (`amino.save` for an unnamed buffer).
 
     make            # out/Amino (+ .exe copy) with the Bartman/Abyss toolchain
     make host       # out/amino-host: same editor core on a POSIX terminal
+    make aminet     # out/aminet/Amino.lha and .readme, ready to upload
     make test       # automated tests against the host build
     make test-boot  # boot the WB3.1 baseline in fs-uae and start Amino
 
 Override the toolchain path with `make BARTMAN=/path/to/amiga-debug-x.y.z/bin/linux`.
+
+Source and bug reports: https://github.com/ChuckyGang/Amino
 
 ## Source layout
 

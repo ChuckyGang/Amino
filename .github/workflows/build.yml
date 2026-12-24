@@ -54,12 +54,15 @@ jobs:
                -type f -exec chmod +x {} +
           make BARTMAN="$BARTMAN"
           cp out/Amino Amino
+          make lha LHA=Amino.lha
 
       - name: Upload binary
         uses: actions/upload-artifact@v4
         with:
           name: Amino
-          path: Amino
+          path: |
+            Amino
+            Amino.lha
           if-no-files-found: error
 
       # Rolling "latest" release with the newest build from main, so
@@ -72,10 +75,10 @@ jobs:
           git tag -f latest
           git push -f origin latest
           if gh release view latest >/dev/null 2>&1; then
-            gh release upload latest Amino --clobber
+            gh release upload latest Amino Amino.lha --clobber
             gh release edit latest --title "Latest build" --prerelease=false --latest \
               --notes "Automatic build of main at ${GITHUB_SHA}. AmigaOS 2.04+ executable; copy to C: as Amino."
           else
-            gh release create latest Amino --title "Latest build" --prerelease=false --latest \
+            gh release create latest Amino Amino.lha --title "Latest build" --prerelease=false --latest \
               --notes "Automatic build of main at ${GITHUB_SHA}. AmigaOS 2.04+ executable; copy to C: as Amino."
           fi

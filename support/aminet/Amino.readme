@@ -1,0 +1,56 @@
+Short:        Small nano-style editor for the Shell
+Author:       John Hertell (direction), Claude Code (programming)
+Uploader:     chucky@thegang.nu (John Hertell)
+Type:         text/edit
+Version:      @VERSION@
+Architecture: m68k-amigaos >= 2.0.4
+Distribution: Aminet
+
+Amino is a small text editor that runs inside the Shell window it was
+started from, with the look and keys of the Unix editor nano.  It also
+works over a serial line (AUX:) or another remote shell.  It is one
+executable with nothing else to install.
+
+This is an early version with little testing on real Amigas so far.  Keep
+a copy of files you care about, and please report what goes wrong.
+
+
+HOW IT WAS MADE
+
+ The code was written by an AI, Claude Code from Anthropic.  The idea and
+ the decisions are John Hertell's.  The source is open, see the address
+ below.
+
+
+WHAT IT DOES
+
+  - The usual nano keys: ^O write, ^X exit, ^W search, ^K cut, ^U paste.
+    The most used ones are shown at the bottom, ^G shows all of them.
+  - Search and replace, go to line, insert a file.
+  - Auto indent, indent and unindent a line.
+  - Follows the size of the Shell window.  On a serial terminal the size
+    is detected, or set with ROWS= and COLS=.
+  - If the console disappears, for example when a serial line drops, the
+    unsaved text is written to <file>.save.
+  - Text is ISO Latin-1.
+
+ Not in this version: undo, marking a region, syntax colouring.
+
+
+REQUIREMENTS
+
+ AmigaOS 2.04 or later, any 68k CPU.  Shell only.
+
+
+INSTALLATION
+
+ Copy Amino to C: and start it from the Shell:
+
+    Amino [FILE] [ROWS=n] [COLS=n]
+
+ README.md lists all keys.
+
+
+SOURCE, NEWEST BUILD AND BUG REPORTS
+
+ https://github.com/ChuckyGang/Amino
