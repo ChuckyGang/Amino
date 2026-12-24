@@ -11,8 +11,8 @@ started from, with the look and keys of the Unix editor nano.  It also
 works over a serial line (AUX:) or another remote shell.  It is one
 executable with nothing else to install.
 
-This is an early version with little testing on real Amigas so far.  Keep
-a copy of files you care about, and please report what goes wrong.
+It is tested on real Amigas, but it is an early version: keep a copy of
+files you care about.
 
 
 HOW IT WAS MADE

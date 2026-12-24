@@ -103,4 +103,4 @@ Only `sys_amiga.c` includes AmigaOS headers; the rest is portable C.
 
 The editor core is covered by `make test` on the host build, including a
 simulated Amiga console (8-bit CSI keys, bounds report, resize events).
-The 68k executable has not yet been run on a real AmigaOS console.
+The 68k executable is tested on real Amigas.
