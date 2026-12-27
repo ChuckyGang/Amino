@@ -106,7 +106,16 @@ int sys_exists(const char *name)
 
 int sys_getenv(const char *name, char *buf, int n)
 {
-	return GetVar((CONST_STRPTR)name, (STRPTR)buf, n, 0) > 0;
+	/* Booted without Startup-Sequence there is no ENV: - do not ask for
+	 * a disk of that name, the variable is simply not set. */
+	struct Process *me = (struct Process *)FindTask(NULL);
+	APTR win = me->pr_WindowPtr;
+	int found;
+
+	me->pr_WindowPtr = (APTR)-1;
+	found = GetVar((CONST_STRPTR)name, (STRPTR)buf, n, 0) > 0;
+	me->pr_WindowPtr = win;
+	return found;
 }
 
 int main(void)
